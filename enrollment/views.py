@@ -29,7 +29,7 @@ def student_register(request):
 
 @require_POST
 def demo_login(request):
-    if not settings.DEBUG:   # works only during development
+    if not settings.ENABLE_DEMO:   
         raise Http404
     user, created = User.objects.get_or_create(
         username='demo_admin', defaults={'is_staff': True})
@@ -37,7 +37,7 @@ def demo_login(request):
     return redirect('student_list')
 
 def admin_register(request):
-    if not settings.DEBUG:
+    if not settings.ENABLE_DEMO:
         raise Http404
     form = UserCreationForm(request.POST or None)
     if form.is_valid():

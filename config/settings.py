@@ -1,3 +1,4 @@
+import os
 """
 Django settings for config project.
 
@@ -23,10 +24,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-(ydu%&06&+*a4&z(0yne=+#*r$(1jtjbzozk9er4%%*2cu$-!r'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
-
-ALLOWED_HOSTS = []
-
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY', SECRET_KEY)
+DEBUG = os.environ.get('DJANGO_DEBUG', 'True') == 'True'
+ALLOWED_HOSTS = ['maiasbd.pythonanywhere.com', '127.0.0.1', 'localhost']
+ENABLE_DEMO = True
 
 # Application definition
 
@@ -126,3 +127,5 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+STATIC_ROOT = BASE_DIR / 'staticfiles'
