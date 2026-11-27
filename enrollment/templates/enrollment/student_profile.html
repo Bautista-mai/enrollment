@@ -1,0 +1,32 @@
+{% extends "enrollment/base.html" %}
+
+{% block title %}{{ student }}{% endblock %}
+
+{% block content %}
+<p><a href="{% url 'student_list' %}">&larr; Back to masterlist</a></p>
+<h2>{{ student.first_name }} {{ student.middle_name }} {{ student.last_name }}</h2>
+<p class="note">Student ID: {{ student.student_id }}</p>
+
+<h3>Personal Information</h3>
+<table class="info">
+    <tr><th>Gender</th><td>{{ student.gender }}</td></tr>
+    <tr><th>Birth Date</th><td>{{ student.birth_date|date:"F d, Y" }}</td></tr>
+    <tr><th>Address</th><td>{{ student.address }}</td></tr>
+    <tr><th>Contact Number</th><td>{{ student.contact_number }}</td></tr>
+    <tr><th>Email</th><td>{{ student.email }}</td></tr>
+</table>
+
+<h3>Background Information</h3>
+<table class="info">
+    <tr><th>Guardian</th><td>{{ student.guardian_name }}</td></tr>
+    <tr><th>Guardian Contact</th><td>{{ student.guardian_contact }}</td></tr>
+    <tr><th>Previous School</th><td>{{ student.previous_school|default:"N/A" }}</td></tr>
+</table>
+
+<h3>Enrollment Information</h3>
+<table class="info">
+    <tr><th>Course</th><td>{{ student.course }}</td></tr>
+    <tr><th>Year Level</th><td>{{ student.year_level }}</td></tr>
+    <tr><th>Section</th><td>{{ student.section }}</td></tr>
+</table>
+{% endblock %}
