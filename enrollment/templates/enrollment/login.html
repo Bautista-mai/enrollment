@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in | Registrar</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 20px; background: #ece8df; color: #2d2a24; font: 14px/1.5 Verdana, sans-serif; }
+        .card { width: 100%; max-width: 360px; background: #fff; border: 1px solid #cfc8b8; }
+        .top { background: #1f4d3a; color: #fff; text-align: center; padding: 22px; }
+        .top h1 { margin: 0; font: normal 22px Georgia, serif; }
+        .body { padding: 24px; }
+        input { width: 100%; padding: 8px; margin: 2px 0 14px; border: 0; border-bottom: 2px solid #bbb3a0; font: inherit; }
+        input:focus { outline: 0; border-color: #1f4d3a; }
+        button { width: 100%; padding: 9px; border: 1px solid #1f4d3a; font: inherit; cursor: pointer; }
+        .primary { background: #1f4d3a; color: #fff; }
+        .secondary { background: #fff; color: #1f4d3a; margin-top: 10px; }
+        p { text-align: center; margin-bottom: 0; }
+        a { color: #1f4d3a; }
+        .errorlist { color: #a4161a; padding-left: 18px; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="top">
+            <h1>Registrar's Office</h1>
+            <small>Online Enrollment System</small>
+        </div>
+        <div class="body">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.non_field_errors }}
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+                <input type="hidden" name="next" value="{{ next }}">
+                <button class="primary" type="submit">Sign in</button>
+            </form>
+            <form method="post" action="{% url 'demo_login' %}">
+                {% csrf_token %}
+                <button class="secondary" type="submit">Continue as demo admin</button>
+            </form>
+            <p><a href="{% url 'admin_register' %}">Create an admin account</a></p>
+        </div>
+    </div>
+</body>
+</html>

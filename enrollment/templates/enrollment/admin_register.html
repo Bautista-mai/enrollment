@@ -1,0 +1,11 @@
+{% extends "enrollment/base.html" %}
+
+{% block content %}
+<h2>Register as Admin</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Create Account</button>
+</form>
+<p><a href="{% url 'login' %}">Back to login</a></p>
+{% endblock %}
